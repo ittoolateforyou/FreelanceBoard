@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreelanceBoard – Kết nối khách hàng & freelancer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20260708" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center py-2 small">
+      <span>⚡ Kết nối freelancer uy tín – giao việc nhanh, minh bạch</span>
+      <span class="text-mid">Hỗ trợ 24/7 · Thanh toán an toàn</span>
+    </div>
+  </div>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span class="brand-text">Freelance<strong>Board</strong></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link active" href="#services-section">Dịch vụ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#freelancers-section">Freelancer</a></li>
+          <li class="nav-item"><a class="nav-link" href="#request-section">Đăng ký làm việc</a></li>
+          <li class="nav-item" id="navGuestBtns">
+            <button class="btn btn-outline-accent btn-sm" data-bs-toggle="modal" data-bs-target="#authModal">
+              <i class="bi bi-person-circle me-1"></i>Đăng nhập
+            </button>
+          </li>
+          <li class="nav-item d-none" id="navUserMenu">
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                <img id="navAvatar" class="nav-avatar" src="" alt="avatar" />
+                <span id="navUserName">User</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="admin.html"><i class="bi bi-speedometer2 me-2"></i>Bảng điều khiển</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-badge"><i class="bi bi-stars me-2"></i>Blue Edition • Môi trường làm việc hiện đại</div>
+          <h1 class="hero-title">Tìm freelancer phù hợp cho mọi nhu cầu số của bạn</h1>
+          <p class="hero-desc">Từ thiết kế, lập trình, marketing đến viết lách và video – tất cả đều có thể được triển khai nhanh chóng trên FreelanceBoard.</p>
+
+          <div class="hero-search-bar">
+            <i class="bi bi-search hero-search-icon"></i>
+            <input id="heroSearch" class="hero-search-input" type="text" placeholder="Tìm dịch vụ, lĩnh vực hoặc freelancer..." />
+            <button id="heroSearchBtn" class="hero-search-btn" type="button">Tìm ngay</button>
+          </div>
+
+          <div class="hero-search-tags mt-3">
+            <button class="search-tag" type="button" onclick="quickSearch('thiết kế')">Thiết kế</button>
+            <button class="search-tag" type="button" onclick="quickSearch('lập trình')">Lập trình</button>
+            <button class="search-tag" type="button" onclick="quickSearch('marketing')">Marketing</button>
+            <button class="search-tag" type="button" onclick="quickSearch('video')">Video</button>
+          </div>
+
+          <div class="hero-trust mt-4 d-flex flex-wrap gap-4">
+            <div class="trust-item">
+              <div class="trust-num" id="statServices">0</div>
+              <div class="trust-label">Dịch vụ sẵn sàng</div>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <div class="trust-num" id="statFreelancers">0</div>
+              <div class="trust-label">Freelancer chất lượng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-visual">
+            <img class="hero-main-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Freelance team" />
+            <div class="hero-float-card card-top-right">
+              <div class="d-flex align-items-center gap-2">
+                <div class="hfc-icon"><i class="bi bi-award"></i></div>
+                <div>
+                  <div class="hfc-title">Top Rated</div>
+                  <div class="hfc-sub">Freelancer uy tín</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-float-card card-bottom-left">
+              <div class="d-flex align-items-center gap-2">
+                <img class="hfc-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Client" />
+                <div>
+                  <div class="hfc-title">Được đánh giá 4.9/5</div>
+                  <div class="hfc-sub">Từ 300+ khách hàng</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-stat-badge">
+              <i class="bi bi-check-circle-fill me-2"></i>Giao việc trong 24 giờ
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="partners-section py-4 border-bottom">
+    <div class="container">
+      <div class="partners-label">Được tin dùng bởi</div>
+      <div class="partners-logos">
+        <span class="partner-logo"><i class="bi bi-bootstrap me-2"></i>Bootstrap</span>
+        <span class="partner-logo"><i class="bi bi-bucket me-2"></i>BrandLab</span>
+        <span class="partner-logo"><i class="bi bi-lightning-charge me-2"></i>Nova</span>
+        <span class="partner-logo"><i class="bi bi-rocket-takeoff me-2"></i>Launch</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-light-alt">
+    <div class="container">
+      <div class="section-header mb-4">
+        <div>
+          <div class="section-eyebrow">Danh mục nổi bật</div>
+          <h2 class="section-title">Chọn lĩnh vực bạn cần</h2>
+          <p class="section-sub">Mỗi hạng mục đều có đội ngũ freelancer được tuyển chọn kỹ lưỡng.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Thiết kế')">
+            <div class="cat-icon"><i class="bi bi-palette"></i></div>
+            <div class="cat-name">Thiết kế</div>
+            <div class="cat-count" id="cat-count-Thiết kế">0 dịch vụ</div>
+          </button>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Lập trình')">
+            <div class="cat-icon"><i class="bi bi-code-slash"></i></div>
+            <div class="cat-name">Lập trình</div>
+            <div class="cat-count" id="cat-count-Lập trình">0 dịch vụ</div>
+          </button>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Marketing')">
+            <div class="cat-icon"><i class="bi bi-megaphone"></i></div>
+            <div class="cat-name">Marketing</div>
+            <div class="cat-count" id="cat-count-Marketing">0 dịch vụ</div>
+          </button>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Viết lách')">
+            <div class="cat-icon"><i class="bi bi-journals"></i></div>
+            <div class="cat-name">Viết lách</div>
+            <div class="cat-count" id="cat-count-Viết lách">0 dịch vụ</div>
+          </button>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Video')">
+            <div class="cat-icon"><i class="bi bi-camera-reels"></i></div>
+            <div class="cat-name">Video</div>
+            <div class="cat-count" id="cat-count-Video">0 dịch vụ</div>
+          </button>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <button class="cat-card w-100 text-start" type="button" onclick="filterByCategory('Dữ liệu')">
+            <div class="cat-icon"><i class="bi bi-bar-chart-line"></i></div>
+            <div class="cat-name">Dữ liệu</div>
+            <div class="cat-count" id="cat-count-Dữ liệu">0 dịch vụ</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services-section" class="section-pad bg-white">
+    <div class="container">
+      <div class="section-header mb-4">
+        <div>
+          <div class="section-eyebrow">Dịch vụ nổi bật</div>
+          <h2 class="section-title">Khám phá các dịch vụ đang được săn đón</h2>
+          <p class="section-sub">Lọc theo danh mục, ngân sách hoặc từ khóa để tìm đúng người làm việc cho bạn.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar mb-4">
+        <div class="filter-bar-inner row g-2 align-items-end">
+          <div class="filter-group col-md-4">
+            <label for="filterCategory">Lĩnh vực</label>
+            <select id="filterCategory" class="filter-select">
+              <option value="">Tất cả</option>
+              <option value="Thiết kế">Thiết kế</option>
+              <option value="Lập trình">Lập trình</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Viết lách">Viết lách</option>
+              <option value="Video">Video</option>
+              <option value="Dữ liệu">Dữ liệu</option>
+            </select>
+          </div>
+          <div class="filter-group col-md-3">
+            <label for="filterPrice">Ngân sách tối đa</label>
+            <select id="filterPrice" class="filter-select">
+              <option value="">Tất cả</option>
+              <option value="1000000">Dưới 1 triệu</option>
+              <option value="5000000">Dưới 5 triệu</option>
+              <option value="10000000">Dưới 10 triệu</option>
+            </select>
+          </div>
+          <div class="filter-group col-md-3">
+            <label for="filterSearch">Tìm kiếm</label>
+            <input id="filterSearch" class="filter-input" type="text" placeholder="VD: landing page" />
+          </div>
+          <div class="filter-group col-md-2">
+            <button id="clearFilters" class="btn-filter-clear" type="button">Xóa bộ lọc</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="servicesLoading" class="row g-3"></div>
+      <div id="servicesError" class="alert alert-danger-custom d-none">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <span id="servicesErrorMsg"></span>
+        <button class="btn btn-sm btn-danger ms-3" id="retryServices" type="button">Thử lại</button>
+      </div>
+
+      <div id="servicesGrid" class="row g-4"></div>
+
+      <div id="emptyState" class="empty-state d-none">
+        <div class="empty-icon"><i class="bi bi-search"></i></div>
+        <h5>Không tìm thấy dịch vụ phù hợp</h5>
+        <p>Hãy thử từ khóa hoặc điều chỉnh bộ lọc khác.</p>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-between align-items-center">
+        <span id="serviceCount" class="text-mid small">0 dịch vụ</span>
+        <a href="#request-section" class="btn btn-outline-accent">Đăng ký yêu cầu mới</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="freelancers-section" class="section-pad bg-light-alt">
+    <div class="container">
+      <div class="section-header mb-4">
+        <div>
+          <div class="section-eyebrow">Freelancer hàng đầu</div>
+          <h2 class="section-title">Gặp những người làm việc cực kỳ chuyên nghiệp</h2>
+          <p class="section-sub">Mỗi freelancer đều có chuyên môn, đánh giá và portfolio rõ ràng.</p>
+        </div>
+      </div>
+      <div id="freelancersLoading" class="row g-3"></div>
+      <div id="freelancersGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="how-card how-card-featured h-100">
+            <div class="how-step">01</div>
+            <div class="how-icon"><i class="bi bi-send"></i></div>
+            <div class="how-title">Đăng yêu cầu nhanh chóng</div>
+            <div class="how-desc">Chỉ cần mô tả nhu cầu, hệ thống sẽ giúp bạn chọn đúng freelancer trong thời gian ngắn.</div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="how-card h-100">
+                <div class="how-step">02</div>
+                <div class="how-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="how-title">An toàn & minh bạch</div>
+                <div class="how-desc">Mọi thông tin, giá cả và tiến độ đều có thể theo dõi rõ ràng.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="how-card h-100">
+                <div class="how-step">03</div>
+                <div class="how-icon"><i class="bi bi-arrow-repeat"></i></div>
+                <div class="how-title">Duy trì lâu dài</div>
+                <div class="how-desc">Sau khi hoàn thành một dự án, bạn có thể tiếp tục thuê lại cùng một freelancer.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="request-section" class="section-pad bg-light-alt">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="cta-box h-100">
+            <div class="section-eyebrow">Bắt đầu ngay hôm nay</div>
+            <h2 class="section-title">Gửi yêu cầu và nhận phản hồi từ freelancer phù hợp</h2>
+            <div class="cta-benefits mt-3">
+              <div class="cta-box-inner mb-2"><i class="bi bi-check2-circle me-2 text-primary"></i><span>Phản hồi trong vòng vài giờ</span></div>
+              <div class="cta-box-inner mb-2"><i class="bi bi-check2-circle me-2 text-primary"></i><span>Chọn đúng người làm việc theo ngân sách</span></div>
+              <div class="cta-box-inner"><i class="bi bi-check2-circle me-2 text-primary"></i><span>Hỗ trợ từ đội ngũ chuyên môn</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="request-form-card">
+            <div class="rfc-header">
+              <h4>Form yêu cầu dịch vụ</h4>
+            </div>
+            <div class="rfc-body">
+              <form id="requestForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label-custom" for="reqName">Họ tên</label>
+                    <input id="reqName" class="form-input-custom" type="text" placeholder="Nguyễn Văn A" />
+                    <div class="field-error" id="reqNameError"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label-custom" for="reqEmail">Email</label>
+                    <input id="reqEmail" class="form-input-custom" type="email" placeholder="name@example.com" />
+                    <div class="field-error" id="reqEmailError"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label-custom" for="reqPhone">Số điện thoại</label>
+                    <input id="reqPhone" class="form-input-custom" type="text" placeholder="09xx xxx xxx" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label-custom" for="reqBudget">Ngân sách</label>
+                    <input id="reqBudget" class="form-input-custom" type="text" placeholder="VD: 3.000.000đ" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-custom" for="reqService">Dịch vụ cần thuê</label>
+                    <select id="reqService" class="form-input-custom">
+                      <option value="">-- Chọn dịch vụ --</option>
+                    </select>
+                    <div class="field-error" id="reqServiceError"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-custom" for="reqDesc">Mô tả yêu cầu</label>
+                    <textarea id="reqDesc" class="form-input-custom" rows="4" placeholder="Mô tả rõ nhu cầu, mục tiêu, deadline..."></textarea>
+                    <div class="field-error" id="reqDescError"></div>
+                  </div>
+                  <div class="col-12">
+                    <div id="reqSuccess" class="alert alert-success d-none">Yêu cầu của bạn đã được ghi nhận. Chúng tôi sẽ liên hệ sớm.</div>
+                  </div>
+                  <div class="col-12">
+                    <button id="reqSubmitBtn" class="btn btn-primary btn-accent px-4" type="submit">
+                      <span class="btn-text">Gửi yêu cầu</span>
+                      <span class="btn-loading d-none"><i class="bi bi-arrow-repeat me-2"></i>Đang gửi...</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 border-top bg-white">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2 small text-mid">
+      <span>© 2026 FreelanceBoard. All rights reserved.</span>
+      <span>Thiết kế cho khách hàng và freelancer trong một hệ sinh thái hiện đại.</span>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="serviceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="serviceModalTitle">Chi tiết dịch vụ</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="serviceModalBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+          <button id="serviceModalHireBtn" class="btn btn-primary btn-accent" type="button">Thuê ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="freelancerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4" id="freelancerModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <div class="d-flex border-bottom">
+            <button class="btn btn-link flex-fill py-3 fw-semibold active" id="tabLoginBtn" type="button" onclick="switchAuthTab('login')">Đăng nhập</button>
+            <button class="btn btn-link flex-fill py-3 fw-semibold" id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')">Đăng ký</button>
+          </div>
+          <div class="p-4" id="authLoginPanel">
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label-custom" for="loginEmail">Email</label>
+                <input id="loginEmail" class="form-input-custom" type="email" />
+                <div class="field-error" id="loginEmailError"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label-custom" for="loginPassword">Mật khẩu</label>
+                <input id="loginPassword" class="form-input-custom" type="password" />
+                <div class="field-error" id="loginPasswordError"></div>
+              </div>
+              <button class="btn btn-primary btn-submit-full w-100" type="submit">
+                <span class="btn-text">Đăng nhập</span>
+                <span class="btn-loading d-none"><i class="bi bi-arrow-repeat me-2"></i>Đang xử lý...</span>
+              </button>
+            </form>
+          </div>
+          <div class="p-4 d-none" id="authRegisterPanel">
+            <form id="registerForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="regLastName">Họ</label>
+                  <input id="regLastName" class="form-input-custom" type="text" />
+                  <div class="field-error" id="regLastNameError"></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-custom" for="regFirstName">Tên</label>
+                  <input id="regFirstName" class="form-input-custom" type="text" />
+                  <div class="field-error" id="regFirstNameError"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="regEmail">Email</label>
+                  <input id="regEmail" class="form-input-custom" type="email" />
+                  <div class="field-error" id="regEmailError"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="regPassword">Mật khẩu</label>
+                  <input id="regPassword" class="form-input-custom" type="password" />
+                  <div class="field-error" id="regPasswordError"></div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" id="regTerms" type="checkbox" />
+                    <label class="form-check-label small" for="regTerms">Đồng ý điều khoản sử dụng</label>
+                  </div>
+                  <div class="field-error" id="regTermsError"></div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-primary btn-submit-full w-100" type="submit">
+                    <span class="btn-text">Đăng ký</span>
+                    <span class="btn-loading d-none"><i class="bi bi-arrow-repeat me-2"></i>Đang xử lý...</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 2000;">
+    <div id="mainToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body" id="mainToastBody"></div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js?v=20260708"></script>
+  <script src="js/auth.js?v=20260708"></script>
+  <script src="js/api.js?v=20260708"></script>
+  <script src="js/main.js?v=20260708"></script>
+</body>
+</html>
